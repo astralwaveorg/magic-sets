@@ -61,29 +61,19 @@ payload:
 
 ## 规则清单
 
-| 文件 | 说明 | 条目 | 规则指向 |
-| --- | --- | --- | --- |
-| `rule/magic-proxy.yaml` | IP 查询、云服务、自建与金融站点 | 21 | `🚀 默认代理` |
-| `rule/magic-direct.yaml` | 自建服务、国内直连站点与广告 SDK | 19 | `DIRECT` |
-| `rule/magic-reject.yaml` | 最小广告域名集 | 4 | `REJECT` / `🛑 广告过滤` |
-| `rule/magic-jp.yaml` | 日本线路域名 + 韩国固定 IP 段 | 8 | `🇯🇵日本` |
-| `rule/magic-process.yaml` | 本地传输、同步与远控类进程 | 15 | `DIRECT` |
-| `rule/magic-chat.yaml` | 小众聊天应用补充（Element/Matrix 等） | 29 | `💬 即时通讯` |
-| `rule/magic-social.yaml` | 小众社区平台补充 | 16 | `👥 海外社交` |
-| `rule/magic-game.yaml` | Steam 下载 CDN | 2 | `🎮 海外游戏` |
-| `rule/magic-us.yaml` | 美国区域域名 | 2 | `🧠 人工智能` |
-| `rule/magic-google.yaml` | 谷歌服务补充域名 | 1 | `🔍 谷歌服务` |
-| `rule/magic-microsoft.yaml` | 微软服务补充域名 | 1 | `Ⓜ️ 微软服务` |
-| `rule/magic-adult.yaml` | 成人内容站点域名 | 8 | `🚀 默认代理` |
-| `rule/magic-dev.yaml` | 开发者平台、工具与包源域名 | 30 | `🚀 默认代理` |
+当前主分支只维护下面的规则。2026-11-17 段落记录当时的审计结果，部分历史文件已改为上游直引或停用。
 
-**一个目标组一个文件**：想加一条「这个域名走默认代理」「这个域名直连」「这个域名拦截」，
-加到对应文件里就行，不必为每个服务单独建集合。`magic-proxy` / `magic-direct` / `magic-reject`
-是三种通用意图的固定落点，其余按分组各一个文件。
+| 文件 | 用途 |
+| --- | --- |
+| `rule/magic-proxy.yaml` | 通用代理增量：6 个 IP 查询域名及 1 个精确 IPv4 地址 |
+| `rule/magic-process.yaml` | 直连的本地传输、同步与远控进程 |
+| `rule/magic-reject.yaml` | 最小广告拦截集合 |
+| `rule/mirror-accelerate.yaml` | 软件包与镜像下载的直连加速 |
 
-通用规则集（geosite / geoip / blackmatrix7 的分类集合）一律不进本仓库 —— 面板里直接引用
-上游 URL 即可，避免同一份内容存两处、走两套更新。新增条目前先按产物顺序确认它没有被
-更靠前的规则截杀（死条目等于维护噪声）。
+`magic-proxy` 只收集用途明确、变化少的增量。服务专用分流和已核验直连优先于它；
+它优先于区域和最终兜底。R6S 用这一文件替换原通用代理 IP 项，保持 64 条模板上限；
+MagicPanel 通过「维护仓库」引用同一文件。GeoSite、GeoIP 和 blackmatrix7 大型集合继续直引上游。
+新增条目前先查实际产物的第一个匹配，避免重复或改写专用业务。
 
 ## 命名约定
 

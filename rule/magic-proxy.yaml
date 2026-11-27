@@ -1,0 +1,12 @@
+# 通用代理增量：在专用业务和已核验直连之后，在地区／最终兜底之前。
+# 域名参考 blackmatrix7 Proxy、旧 magic-proxy 的地址查询条目及常用端点。
+# 末条保留 Aethersailor Custom_Proxy_Classical_IP 当前唯一精确地址；
+# 仅记录已知静态条目，不镜像上游动态 IP 清单。
+payload:
+  - DOMAIN-SUFFIX,ipinfo.io
+  - DOMAIN-SUFFIX,ip.sb
+  - DOMAIN-SUFFIX,ifconfig.me
+  - DOMAIN-SUFFIX,icanhazip.com
+  - DOMAIN-SUFFIX,ipify.org
+  - DOMAIN,checkip.amazonaws.com
+  - IP-CIDR,207.241.224.2/32,no-resolve
